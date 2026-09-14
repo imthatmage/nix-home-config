@@ -7,6 +7,8 @@
     ../../modules/nixos/networking.nix
     ../../modules/nixos/ssh.nix
     ../../modules/nixos/packages.nix
+    ../../modules/nixos/zfs.nix
+    ../../modules/nixos/samba.nix
     ../../modules/nixos/system.nix
   ];
 
