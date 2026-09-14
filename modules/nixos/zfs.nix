@@ -1,13 +1,14 @@
-{ config, ... }:
+{ pkgs, ... }:
 
 {
   # ZFS support.
   boot.supportedFilesystems = [ "zfs" ];
   boot.zfs.forceImportRoot = false;
 
-  # nixos-unstable kernel can be ahead of what ZFS supports; pin to a
-  # ZFS-compatible kernel to avoid build failures.
-  boot.kernelPackages = config.boot.zfs.package.latestCompatibleLinuxPackages;
+  # Pin an LTS kernel that ZFS supports. Non-LTS kernels can outpace ZFS
+  # support and break rebuilds; the old latestCompatibleLinuxPackages is
+  # deprecated and no longer guarantees compatibility.
+  boot.kernelPackages = pkgs.linuxPackages_6_12;
 
   # Required by ZFS (host identifier). Derived from /etc/machine-id.
   networking.hostId = "ebc73d0c";
