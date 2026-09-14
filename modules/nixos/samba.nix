@@ -1,7 +1,7 @@
 { ... }:
 
 {
-  # SMB file share on the LAN (guest, read-write).
+  # SMB file share on the LAN (authenticated: user nurmalm).
   services.samba = {
     enable = true;
     openFirewall = true; # no-op while firewall is disabled, but future-proof
@@ -12,8 +12,7 @@
         "server string" = "nix-home";
         "netbios name" = "nix-home";
         "security" = "user";
-        "map to guest" = "Bad User";
-        "guest account" = "nobody";
+        "map to guest" = "Never";
         "server min protocol" = "SMB2";
 
         # macOS / Finder compatibility (vfs_fruit).
@@ -30,12 +29,9 @@
         "path" = "/tank/share";
         "browseable" = "yes";
         "read only" = "no";
-        "guest ok" = "yes";
-        "guest only" = "yes";
+        "valid users" = "nurmalm";
         "create mask" = "0664";
         "directory mask" = "0775";
-        "force user" = "nurmalm";
-        "force group" = "users";
       };
     };
   };
