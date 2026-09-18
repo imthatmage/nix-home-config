@@ -10,6 +10,7 @@
     ../../modules/nixos/zfs.nix
     ../../modules/nixos/samba.nix
     ../../modules/nixos/media.nix
+    ../../modules/nixos/homepage.nix
     ../../modules/nixos/system.nix
   ];
 
