@@ -18,8 +18,10 @@
     # wipes anything added via GUI on every rebuild.
     overrideDevices = false;
     overrideFolders = false;
-
-    # No-op while the firewall is disabled, but future-proof.
-    openFirewall = true;
   };
+
+  # Future-proof: sync ports for when the firewall is ever enabled
+  # (no-op while it stays disabled).
+  networking.firewall.allowedTCPPorts = [ 22000 ];
+  networking.firewall.allowedUDPPorts = [ 21027 22000 ];
 }
