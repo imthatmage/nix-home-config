@@ -9,6 +9,7 @@
     ../../modules/nixos/packages.nix
     ../../modules/nixos/zfs.nix
     ../../modules/nixos/samba.nix
+    ../../modules/nixos/syncthing.nix
     ../../modules/nixos/media.nix
     ../../modules/nixos/homepage.nix
     ../../modules/nixos/system.nix
