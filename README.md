@@ -1,19 +1,36 @@
 # NixOS Configuration — nix-home
 
-Flake-based NixOS config for the  headless home/media server.
+Flake-based NixOS config for the `nix-home` headless home/media server.
 System-level only — no home-manager (servers do not need desktops).
 
 ## Structure
 
-
+```
+nixos-config/
+├── flake.nix                    # inputs: nixpkgs (unstable)
+├── hosts/nix-home/
+│   ├── default.nix              # host entry point, imports all modules
+│   └── hardware-configuration.nix
+└── modules/nixos/
+    ├── boot.nix                 # systemd-boot, EFI
+    ├── networking.nix           # hostname (nix-home), NetworkManager, firewall off (LAN)
+    ├── ssh.nix                  # OpenSSH, key-only auth
+    ├── packages.nix             # system-wide CLI tools
+    ├── zfs.nix                  # ZFS mirror "tank", LTS kernel 6.12 pinned, autoScrub
+    ├── samba.nix                # SMB share "storage" (authenticated), macOS compat, wsdd
+    ├── syncthing.nix            # file sync as user nurmalm, WebUI on :8384
+    ├── media.nix                # Jellyfin (VAAPI) + *arr + qBittorrent, shared "media" group
+    ├── homepage.nix             # dashboard on :8082
+    └── system.nix               # timezone, user
+```
 
 ## Storage
 
 | Mount | Layout |
 |---|---|
-|  | ext4 on 120G SSD, swap |
-|  | ZFS mirror  (2x3TB, lz4, ashift=12) — media tree |
-|  | ZFS dataset — Samba share + sync folders |
+| `/` | ext4 on 120G SSD, swap |
+| `/tank/media` | ZFS mirror `tank` (2x3TB, lz4, ashift=12) — media tree |
+| `/tank/share` | ZFS dataset — Samba share + sync folders |
 
 ## Services
 
